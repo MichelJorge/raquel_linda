@@ -1,490 +1,251 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>O Sereio vai fazer Aniversário! 🧜‍♂️🎉</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,500;0,700;1,400&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite Especial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#2b0a1f; --vinho:#4a1030; --rosa:#e8708f; --blush:#ffd9e2; --ouro:#f1d49b; --branco:#fff8f6;
+  --script:"Great Vibes","Brush Script MT",cursive;
+  --serif:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;font-family:var(--serif);font-size:1.15rem;color:var(--branco);
+  background:radial-gradient(ellipse at 20% 0%,#6b1b45 0%,transparent 55%),
+             radial-gradient(ellipse at 90% 100%,#7a2250 0%,transparent 50%),var(--noite);
+  background-attachment:fixed;overflow-x:hidden;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+#chuva{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cai{position:absolute;top:-8vh;opacity:.0;animation:cair linear infinite;will-change:transform}
+@keyframes cair{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+  10%{opacity:.75}
+  100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--rot));opacity:.1}
+}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:2.2rem 1.2rem 3rem;text-align:center}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        oceanDeep: '#051923',
-                        oceanMid: '#003554',
-                        oceanTeal: '#006494',
-                        seaCyan: '#05d9e8',
-                        goldTitle: '#f3c64f',
-                        goldLight: '#ffe699'
-                    },
-                    fontFamily: {
-                        cursive: ['"Great Vibes"', 'cursive'],
-                        title: ['"Cinzel Decorative"', 'serif'],
-                        body: ['"Montserrat"', 'sans-serif'],
-                        quote: ['"Playfair Display"', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
+/* foto */
+.moldura{position:relative;width:200px;height:200px;margin:0 auto 1.4rem;animation:surgir 1.2s cubic-bezier(.2,.9,.3,1.2) both}
+.moldura::before{content:"";position:absolute;inset:-10px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--ouro),var(--rosa),var(--blush),var(--ouro));
+  animation:girar 8s linear infinite;filter:blur(.3px)}
+.moldura::after{content:"";position:absolute;inset:-34px;border-radius:50%;
+  box-shadow:0 0 70px 10px rgba(232,112,143,.45);animation:pulsar 2.4s ease-in-out infinite}
+.foto{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:6px solid var(--noite);background:var(--vinho)}
+.coracao-foto{position:absolute;z-index:2;right:-6px;bottom:6px;font-size:2rem;animation:batida 1.3s ease-in-out infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes pulsar{50%{opacity:.45;transform:scale(1.06)}}
+@keyframes batida{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@keyframes surgir{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
 
-    <style>
-        /* Background base subaquático */
-        body {
-            background: linear-gradient(180deg, #020c1b 0%, #05263b 35%, #004d61 70%, #031c26 100%);
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            color: #e2f1f8;
-            -webkit-tap-highlight-color: transparent;
-        }
+/* títulos */
+.pre{font-style:italic;color:var(--ouro);letter-spacing:.04em;animation:aparecer 1s .5s both}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.1;margin:.3rem 0 .6rem;
+  background:linear-gradient(90deg,var(--blush),var(--ouro),var(--rosa),var(--blush));background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s linear infinite,aparecer 1s .8s both}
+@keyframes brilho{to{background-position:250% 0}}
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.texto{max-width:34ch;margin:0 auto 1.8rem;color:var(--blush);animation:aparecer 1s 1.2s both}
 
-        /* Efeito Caustics (Raios de Luz) */
-        .caustics {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            background: radial-gradient(circle at 50% 0%, rgba(5, 217, 232, 0.25) 0%, rgba(0, 53, 84, 0) 75%);
-            mix-blend-mode: overlay;
-        }
+/* formulário */
+form{animation:aparecer 1s 1.6s both}
+fieldset{border:0;margin-bottom:1.6rem}
+legend{font-family:var(--script);font-size:2rem;color:var(--ouro);margin:0 auto .6rem}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+label.campo{display:block;text-align:left;font-size:1rem;color:var(--blush)}
+input[type=date],input[type=time]{
+  width:100%;margin-top:.3rem;padding:.8rem .9rem;font:inherit;font-size:1.1rem;color:var(--branco);
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(241,212,155,.5);border-radius:14px;color-scheme:dark;
+  transition:border-color .25s,box-shadow .25s}
+input:focus-visible{outline:none;border-color:var(--rosa);box-shadow:0 0 0 4px rgba(232,112,143,.3)}
 
-        /* Moldura de Vidro Submerso (Glassmorphism) */
-        .glass-card {
-            background: rgba(4, 30, 45, 0.65);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(243, 198, 79, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(5, 217, 232, 0.15);
-        }
+.lugares{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.lugar{position:relative}
+.lugar:last-child:nth-child(odd){grid-column:1/-1}
+.lugar input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.lugar span{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1rem .5rem;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,217,226,.3);border-radius:18px;
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s,border-color .25s,box-shadow .25s}
+.lugar b{font-size:2rem;font-weight:400;transition:transform .35s}
+.lugar em{font-style:normal;font-size:1.1rem}
+.lugar:hover span{transform:translateY(-3px)}
+.lugar input:checked+span{background:linear-gradient(160deg,rgba(232,112,143,.55),rgba(122,34,80,.7));
+  border-color:var(--ouro);box-shadow:0 8px 26px rgba(232,112,143,.4);transform:scale(1.04)}
+.lugar input:checked+span b{animation:pula .6s}
+.lugar input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:3px}
+@keyframes pula{40%{transform:translateY(-8px) scale(1.25)}}
 
-        /* Tipografia Stylizada */
-        .text-gold-gradient {
-            background: linear-gradient(180deg, #fff3a1 0%, #f3c64f 50%, #b8860b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8));
-        }
+.erro{min-height:1.4em;color:#ffb3c4;font-size:1rem;margin-bottom:.6rem}
+button.enviar{font:inherit;font-size:1.25rem;font-weight:600;color:var(--noite);cursor:pointer;
+  width:100%;padding:1rem 1.4rem;border:0;border-radius:999px;
+  background:linear-gradient(120deg,var(--ouro),var(--blush),var(--rosa));background-size:200% 100%;
+  box-shadow:0 10px 30px rgba(232,112,143,.45);animation:respirar 2.2s ease-in-out infinite;
+  transition:background-position .6s}
+button.enviar:hover{background-position:100% 0}
+button.enviar:active{transform:scale(.97)}
+button.enviar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes respirar{50%{transform:scale(1.03)}}
 
-        .text-cyan-gradient {
-            background: linear-gradient(180deg, #ffffff 0%, #70e4ef 40%, #00a896 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
-        }
+/* confirmação */
+#ok{display:none;animation:surgir .9s both}
+#ok h2{font-family:var(--script);font-weight:400;font-size:2.8rem;color:var(--ouro);margin-bottom:.6rem}
+#resumo{margin:1.2rem auto;padding:1.1rem;max-width:30ch;border:1.5px dashed var(--ouro);border-radius:18px;
+  background:rgba(255,255,255,.06);line-height:1.7}
+#ok a{display:inline-block;margin-top:.6rem;padding:.9rem 1.6rem;border-radius:999px;background:#25d366;
+  color:#06210f;font-weight:600;text-decoration:none;font-size:1.15rem}
+.assinatura{margin-top:2.2rem;font-family:var(--script);font-size:1.7rem;color:var(--rosa);animation:aparecer 1s 2.2s both}
 
-        .glow-effect {
-            animation: pulseGlow 3s infinite alternate;
-        }
+.burst{position:fixed;z-index:5;pointer-events:none;font-size:1.6rem;animation:voar 1.3s ease-out forwards}
+@keyframes voar{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--r));opacity:0}}
 
-        @keyframes pulseGlow {
-            0% { filter: drop-shadow(0 0 5px rgba(5, 217, 232, 0.4)); }
-            100% { filter: drop-shadow(0 0 18px rgba(5, 217, 232, 0.8)); }
-        }
-
-        /* Flutuação Suave dos Elementos Decorativos */
-        .floating-element {
-            animation: float 6s ease-in-out infinite;
-        }
-        .floating-element-slow {
-            animation: float 9s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(2deg); }
-        }
-
-        /* Botão Dourado Aquático */
-        .btn-gold {
-            background: linear-gradient(135deg, #f3c64f 0%, #d49a18 100%);
-            color: #031c26;
-            box-shadow: 0 4px 15px rgba(243, 198, 79, 0.4);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .btn-gold:active {
-            transform: scale(0.96);
-            box-shadow: 0 2px 8px rgba(243, 198, 79, 0.6);
-        }
-
-        /* Botão Cyan */
-        .btn-cyan {
-            background: linear-gradient(135deg, #05d9e8 0%, #008891 100%);
-            color: #020c1b;
-            box-shadow: 0 4px 15px rgba(5, 217, 232, 0.4);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .btn-cyan:active {
-            transform: scale(0.96);
-        }
-
-        /* Canvas das Bolhas */
-        #bubblesCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #020c1b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #006494;
-            border-radius: 3px;
-        }
-    </style>
+@media (max-width:380px){.campos{grid-template-columns:1fr}.moldura{width:170px;height:170px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #chuva{display:none}
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 relative select-none">
+<body>
+<div id="chuva" aria-hidden="true"></div>
 
-    <!-- Raios de luz de fundo -->
-    <div class="caustics"></div>
+<main>
+  <section id="convite">
+    <div class="moldura">
+      <img class="foto" src="raquel.png" alt="Foto da Raquel" onerror="this.style.visibility='hidden'">
+      <span class="coracao-foto" aria-hidden="true">💖</span>
+    </div>
 
-    <!-- Canvas para efeito de Bolhas Dinâmicas -->
-    <canvas id="bubblesCanvas"></canvas>
+    <p class="pre">Um momento só nosso</p>
+    <h1>Convite Especial para "<span id="apelido">meu bem</span>"</h1>
+    <p class="texto">Tenho pensado em um encontro só nosso. Escolha o dia, a hora e o lugar. Eu cuido do resto, com todo o carinho.</p>
 
-    <!-- Áudio de Fundo Subaquático (Som sintetizado via Web Audio API ao clicar) -->
-    <button id="soundToggle" onclick="toggleAudio()" class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full glass-card flex items-center justify-center text-goldTitle border border-goldTitle/40 shadow-lg text-lg">
-        <i class="fas fa-volume-xmark" id="soundIcon"></i>
-    </button>
-
-    <!-- Container Principal (Proporções estilo Card Mobile) -->
-    <main class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 relative z-10 my-4 text-center border-t-2 border-b-2 border-goldTitle/50 overflow-hidden shadow-2xl">
-        
-        <!-- DECORAÇÃO SVG SUPERIOR: Coroa Dourada -->
-        <div class="flex justify-center mb-1 floating-element">
-            <svg class="w-16 h-12 text-goldTitle drop-shadow-md" viewBox="0 0 100 60" fill="currentColor">
-                <path d="M10 50 L20 20 L40 38 L50 10 L60 38 L80 20 L90 50 Z" stroke="#ffe699" stroke-width="2" stroke-linejoin="round"/>
-                <circle cx="10" cy="18" r="4" fill="#05d9e8" />
-                <circle cx="50" cy="8" r="5" fill="#05d9e8" />
-                <circle cx="90" cy="18" r="4" fill="#05d9e8" />
-                <circle cx="50" cy="30" r="3" fill="#ffffff" />
-            </svg>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Quando?</legend>
+        <div class="campos">
+          <label class="campo">Data
+            <input type="date" id="data" required>
+          </label>
+          <label class="campo">Hora
+            <input type="time" id="hora" required>
+          </label>
         </div>
+      </fieldset>
 
-        <!-- TÍTULO PRINCIPAL DO CARD -->
-        <div class="relative mb-2">
-            <!-- Tridente Decorativo à Esquerda -->
-            <div class="absolute -left-4 -top-2 opacity-40 sm:opacity-70 floating-element-slow pointer-events-none">
-                <svg class="w-12 h-28 text-goldTitle" viewBox="0 0 50 120" fill="currentColor">
-                    <path d="M22 0 h6 v70 h-6 z"/>
-                    <path d="M10 15 v25 c0 10 10 15 15 15 s15 -5 15 -15 v-25 h-4 v25 c0 6 -6 10 -11 10 s-11 -4 -11 -10 v-25 z"/>
-                    <path d="M25 0 L20 15 h10 z M8 10 L4 22 h8 z M42 10 L38 22 h8 z"/>
-                </svg>
-            </div>
-
-            <h2 class="font-cursive text-4xl sm:text-5xl text-cyan-gradient leading-tight transform -rotate-2">
-                O Sereio
-            </h2>
-            <p class="font-body text-xs uppercase tracking-widest text-goldLight/80 font-bold -mt-1">
-                vai fazer
-            </p>
-            <h1 class="font-title text-3xl sm:text-4xl text-gold-gradient tracking-wide mt-1 uppercase glow-effect">
-                Aniversário!
-            </h1>
+      <fieldset>
+        <legend>Onde?</legend>
+        <div class="lugares">
+          <label class="lugar"><input type="radio" name="lugar" value="Restaurante"><span><b>🍷</b><em>Restaurante</em></span></label>
+          <label class="lugar"><input type="radio" name="lugar" value="Filme em casa"><span><b>🍿</b><em>Filme em casa</em></span></label>
+          <label class="lugar"><input type="radio" name="lugar" value="Cinema"><span><b>🎬</b><em>Cinema</em></span></label>
+          <label class="lugar"><input type="radio" name="lugar" value="Praia"><span><b>🌅</b><em>Praia</em></span></label>
+          <label class="lugar"><input type="radio" name="lugar" value="Cachoeira"><span><b>🌿</b><em>Cachoeira</em></span></label>
         </div>
+      </fieldset>
 
-        <!-- ONDAS SEPARADORAS DECORATIVAS -->
-        <div class="my-3 flex justify-center items-center opacity-80">
-            <svg class="w-48 h-6 text-seaCyan" viewBox="0 0 200 25" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M0 12 Q 25 0, 50 12 T 100 12 T 150 12 T 200 12"/>
-                <path d="M0 18 Q 25 8, 50 18 T 100 18 T 150 18 T 200 18" opacity="0.5"/>
-            </svg>
-        </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="enviar" type="submit">Aceitar o convite 💌</button>
+    </form>
+  </section>
 
-        <!-- SUBTÍTULO / FRASE -->
-        <p class="font-cursive text-2xl sm:text-3xl text-seaCyan mb-4 leading-snug">
-            "Venha comemorar comigo mais um ano dessa criatura lendária!"
-        </p>
+  <section id="ok">
+    <h2>Combinado, meu amor!</h2>
+    <p>Seu encontro está marcado:</p>
+    <div id="resumo"></div>
+    <p>Toque abaixo para me avisar no WhatsApp.</p>
+    <a id="zap" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </section>
 
-        <!-- CAIXA DE DATA E HORA -->
-        <div class="bg-oceanDeep/70 rounded-2xl p-4 my-4 border border-seaCyan/30 shadow-inner flex items-center justify-around">
-            <!-- Data -->
-            <div class="flex items-center space-x-3 text-left">
-                <div class="w-10 h-10 rounded-xl bg-goldTitle/20 border border-goldTitle/50 flex items-center justify-center text-goldTitle">
-                    <i class="far fa-calendar-alt text-xl"></i>
-                </div>
-                <div>
-                    <span class="block font-title text-lg text-goldLight leading-none">14 de</span>
-                    <span class="block font-body text-sm text-cyan-gradient font-bold uppercase">Novembro</span>
-                </div>
-            </div>
+  <p class="assinatura">Com carinho, seu admirador</p>
+</main>
 
-            <!-- Divisor Vertical -->
-            <div class="w-px h-10 bg-goldTitle/30"></div>
+<script>
+/* ====== CONFIGURE AQUI ====== */
+const WHATSAPP = "5511937041846";   // seu número com DDI 55 + DDD 11
+const APELIDO  = "meu bem";         // como aparece no título
+/* ============================ */
 
-            <!-- Hora -->
-            <div class="flex items-center space-x-3 text-left">
-                <div class="w-10 h-10 rounded-xl bg-goldTitle/20 border border-goldTitle/50 flex items-center justify-center text-goldTitle">
-                    <i class="far fa-clock text-xl"></i>
-                </div>
-                <div>
-                    <span class="block font-title text-xl text-goldLight leading-none">18h30</span>
-                    <span class="block font-body text-xs text-gray-300">Horário</span>
-                </div>
-            </div>
-        </div>
+document.getElementById("apelido").textContent = APELIDO;
 
-        <!-- LOCALIZAÇÃO -->
-        <div class="bg-oceanMid/40 rounded-2xl p-4 my-4 border border-seaCyan/20 text-center relative group">
-            <div class="flex justify-center items-center gap-2 mb-1 text-goldTitle">
-                <i class="fas fa-map-marker-alt text-lg animate-bounce"></i>
-                <h3 class="font-body font-bold text-sm tracking-wide uppercase text-goldLight">Local da Festa</h3>
-            </div>
-            <p class="font-body text-xs sm:text-sm text-gray-200 leading-relaxed">
-                Rua Manoel Gonçalves Acessor, nº 119<br>
-                <span class="text-seaCyan font-semibold">Cidade Jardim – Jacareí</span>
-            </p>
+/* chuva de pétalas e corações */
+const chuva = document.getElementById("chuva");
+const simbolos = ["💗","🌹","💕","🌸","❤️","✨"];
+const qtd = window.innerWidth < 600 ? 16 : 28;
+for (let i = 0; i < qtd; i++) {
+  const s = document.createElement("span");
+  s.className = "cai";
+  s.textContent = simbolos[i % simbolos.length];
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = (0.9 + Math.random() * 1.2) + "rem";
+  s.style.animationDuration = (9 + Math.random() * 10) + "s";
+  s.style.animationDelay = (-Math.random() * 18) + "s";
+  s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+  s.style.setProperty("--rot", (Math.random() * 540 - 270) + "deg");
+  chuva.appendChild(s);
+}
 
-            <a href="https://maps.google.com/?q=Rua+Manoel+Goncalves+Acessor+n119+Cidade+Jardim+Jacarei" 
-               target="_blank" 
-               class="inline-flex items-center gap-2 mt-3 px-4 py-2 text-xs font-bold rounded-full btn-cyan">
-                <i class="fas fa-directions"></i> Abrir no Google Maps
-            </a>
-        </div>
+/* data mínima = hoje */
+const dataEl = document.getElementById("data");
+const hoje = new Date();
+dataEl.min = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
 
-        <!-- MOTA/TAGLINE DO MERGULHO -->
-        <div class="my-5 p-3 rounded-xl bg-gradient-to-r from-transparent via-seaCyan/10 to-transparent">
-            <p class="font-quote italic text-base sm:text-lg text-goldLight">
-                ⚓ "Prepare o mergulho, a festa vai ser profunda!" 🔱
-            </p>
-        </div>
+/* explosão de corações */
+function explodir() {
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement("span");
+    b.className = "burst";
+    b.textContent = simbolos[i % simbolos.length];
+    b.style.left = "50vw"; b.style.top = "55vh";
+    const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 220;
+    b.style.setProperty("--x", Math.cos(ang) * dist + "px");
+    b.style.setProperty("--y", Math.sin(ang) * dist + "px");
+    b.style.setProperty("--r", (Math.random() * 360) + "deg");
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1400);
+  }
+}
 
-        <!-- FORMULÁRIO DE CONFIRMAÇÃO (RSVP) -->
-        <div class="mt-6 pt-5 border-t border-seaCyan/30 text-left">
-            <h4 class="font-title text-center text-lg text-gold-gradient mb-4 flex items-center justify-center gap-2">
-                <i class="fas fa-envelope-open-text text-seaCyan"></i> Confirmar Presença
-            </h4>
+function formatarData(v) {
+  const [a, m, d] = v.split("-");
+  return d + "/" + m + "/" + a;
+}
 
-            <form id="rsvpForm" onsubmit="sendRSVP(event)" class="space-y-3">
-                <div>
-                    <label class="block font-body text-xs font-semibold text-seaCyan mb-1">Seu Nome:</label>
-                    <input type="text" id="guestName" required placeholder="Digite seu nome completo" 
-                           class="w-full px-4 py-2.5 rounded-xl bg-oceanDeep/90 border border-seaCyan/40 text-white placeholder-gray-400 focus:outline-none focus:border-goldTitle text-sm transition-all">
-                </div>
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const data = dataEl.value, hora = document.getElementById("hora").value;
+  const lugar = (document.querySelector('input[name="lugar"]:checked') || {}).value;
+  const erro = document.getElementById("erro");
 
-                <div>
-                    <label class="block font-body text-xs font-semibold text-seaCyan mb-1">Total de Pessoas (Com você):</label>
-                    <select id="guestCount" class="w-full px-4 py-2.5 rounded-xl bg-oceanDeep/90 border border-seaCyan/40 text-white focus:outline-none focus:border-goldTitle text-sm transition-all">
-                        <option value="1">Apenas eu (1 pessoa)</option>
-                        <option value="2">2 pessoas</option>
-                        <option value="3">3 pessoas</option>
-                        <option value="4">4 pessoas</option>
-                        <option value="5+">5 ou mais pessoas</option>
-                    </select>
-                </div>
+  if (!data || !hora || !lugar) {
+    erro.textContent = "Escolha a data, a hora e o lugar para continuar.";
+    return;
+  }
+  erro.textContent = "";
 
-                <button type="submit" class="w-full py-3.5 px-4 rounded-xl btn-gold font-body font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 mt-2">
-                    <i class="fab fa-whatsapp text-xl text-green-900"></i> Confirmar no WhatsApp
-                </button>
-            </form>
-        </div>
+  const msg = "Aceito o seu convite! 💖\n\n" +
+              "📅 Data: " + formatarData(data) + "\n" +
+              "⏰ Hora: " + hora + "\n" +
+              "📍 Lugar: " + lugar + "\n\n" +
+              "Mal posso esperar! 😘";
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 
-        <!-- ADICIONAR À AGENDA -->
-        <div class="mt-4 text-center">
-            <button onclick="addToCalendar()" class="text-xs text-seaCyan hover:underline inline-flex items-center gap-1 opacity-80 hover:opacity-100 transition-opacity">
-                <i class="far fa-calendar-plus"></i> Salvar data na minha Agenda
-            </button>
-        </div>
-
-        <!-- DECORAÇÕES SVG INFERIORES: Cauda de Sereia e Tentáculo -->
-        <div class="relative h-16 mt-4 overflow-hidden pointer-events-none">
-            <!-- Cauda de Sereia (Direita) -->
-            <div class="absolute -right-2 -bottom-2 opacity-50 floating-element">
-                <svg class="w-20 h-20 text-seaCyan" viewBox="0 0 100 100" fill="currentColor">
-                    <path d="M50 100 C 60 70, 80 50, 95 40 C 75 45, 60 30, 50 10 C 40 30, 25 45, 5 40 C 20 50, 40 70, 50 100 Z"/>
-                </svg>
-            </div>
-            <!-- Estrela do mar / Concha (Esquerda) -->
-            <div class="absolute left-2 bottom-1 opacity-60 floating-element-slow">
-                <i class="fas fa-[#f3c64f] fa-star text-goldTitle text-xl"></i>
-            </div>
-        </div>
-    </main>
-
-    <!-- FOOTER DA FESTA -->
-    <footer class="text-center text-xs text-seaCyan/60 z-10 pb-4">
-        <p>Te esperamos no fundo do mar! 🌊</p>
-    </footer>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        /* ----------------------------------------------------
-           1. EFEITO CANVAS DE BOLHAS FLUTUANTES (ANIMATION)
-        ---------------------------------------------------- */
-        const canvas = document.getElementById('bubblesCanvas');
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        class Bubble {
-            constructor() {
-                this.reset();
-            }
-
-            reset() {
-                this.x = Math.random() * width;
-                this.y = height + Math.random() * 50;
-                this.radius = Math.random() * 5 + 2;
-                this.speed = Math.random() * 1.5 + 0.5;
-                this.opacity = Math.random() * 0.5 + 0.2;
-                this.wobble = Math.random() * Math.PI * 2;
-                this.wobbleSpeed = Math.random() * 0.03 + 0.01;
-            }
-
-            update() {
-                this.y -= this.speed;
-                this.wobble += this.wobbleSpeed;
-                this.x += Math.sin(this.wobble) * 0.5;
-
-                if (this.y < -10) {
-                    this.reset();
-                }
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(5, 217, 232, ${this.opacity})`;
-                ctx.fill();
-                ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity + 0.2})`;
-                ctx.stroke();
-            }
-        }
-
-        const bubbles = Array.from({ length: 45 }, () => new Bubble());
-
-        function animateBubbles() {
-            ctx.clearRect(0, 0, width, height);
-            bubbles.forEach(bubble => {
-                bubble.update();
-                bubble.draw();
-            });
-            requestAnimationFrame(animateBubbles);
-        }
-
-        window.onload = function() {
-            animateBubbles();
-        };
-
-        /* ----------------------------------------------------
-           2. CONFIRMAÇÃO DE PRESENÇA (WHATSAPP REDIRECT)
-        ---------------------------------------------------- */
-        function sendRSVP(event) {
-            event.preventDefault();
-
-            const name = document.getElementById('guestName').value.trim();
-            const count = document.getElementById('guestCount').value;
-            const targetPhone = "5512991538728"; // Número especificado
-
-            if (!name) return;
-
-            // Formatação da mensagem customizada
-            const message = `Olá! Sou *${name}* e confirmo minha presença na festa do *Sereio*! 🧜‍♂️🎉\n\n` +
-                            `📅 *Data:* 14 de Novembro às 18h30\n` +
-                            `👥 *Quantidade de pessoas:* ${count}\n\n` +
-                            `Prepare o mergulho, estou pronto(a) para comemorar! 🌊⚓`;
-
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodedMessage}`;
-
-            // Redirecionar para o WhatsApp
-            window.open(whatsappUrl, '_blank');
-        }
-
-        /* ----------------------------------------------------
-           3. ADICIONAR AO GOOGLE CALENDAR
-        ---------------------------------------------------- */
-        function addToCalendar() {
-            const title = encodeURIComponent("Aniversário do Sereio 🧜‍♂️");
-            const details = encodeURIComponent("Venha comemorar comigo mais um ano dessa criatura lendária! Prepare o mergulho!");
-            const location = encodeURIComponent("Rua Manoel Gonçalves Acessor n119, Cidade Jardim – Jacareí");
-            // Data: 14 de Novembro às 18h30 (Supondo o ano corrente ou próximo)
-            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20241114T213000Z/20241115T010000Z&details=${details}&location=${location}`;
-            
-            window.open(calendarUrl, '_blank');
-        }
-
-        /* ----------------------------------------------------
-           4. EFEITO DE ÁUDIO SINTETIZADO (SOM SUBAQUÁTICO)
-        ---------------------------------------------------- */
-        let audioCtx = null;
-        let isPlaying = false;
-        let osc = null;
-
-        function toggleAudio() {
-            const icon = document.getElementById('soundIcon');
-            
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContext();
-            }
-
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            if (!isPlaying) {
-                // Criar som de ambiente aquático com nó de ruído/frequência baixa
-                const bufferSize = audioCtx.sampleRate * 2;
-                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const output = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    output[i] = Math.random() * 2 - 1;
-                }
-
-                const whiteNoise = audioCtx.createBufferSource();
-                whiteNoise.buffer = noiseBuffer;
-                whiteNoise.loop = true;
-
-                // Filtro passa-baixas para simular som de fundo do mar
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(180, audioCtx.currentTime);
-
-                const gainNode = audioCtx.createGain();
-                gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
-
-                whiteNoise.connect(filter);
-                filter.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                whiteNoise.start();
-                osc = whiteNoise;
-
-                isPlaying = true;
-                icon.className = 'fas fa-volume-high text-seaCyan animate-pulse';
-            } else {
-                if (osc) {
-                    osc.stop();
-                    osc.disconnect();
-                }
-                isPlaying = false;
-                icon.className = 'fas fa-volume-xmark text-goldTitle';
-            }
-        }
-    </script>
+  document.getElementById("resumo").innerHTML =
+    "📅 " + formatarData(data) + "<br>⏰ " + hora + "<br>📍 " + lugar;
+  document.getElementById("zap").href = url;
+  document.getElementById("convite").style.display = "none";
+  document.getElementById("ok").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  explodir();
+  setTimeout(() => { window.location.href = url; }, 2200);
+});
+</script>
 </body>
 </html>
